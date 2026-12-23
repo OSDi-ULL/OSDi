@@ -3,6 +3,9 @@
   "ontology": "evans1997-migraine.ttl",
   "experiment": "EVANS_Experiment",
   "modelType": "decisionTree",
+  "alsoValidatedWith": [
+    "discreteEventSimulation"
+  ],
   "currency": "CAD",
   "year": 1995,
   "arms": {

@@ -50,7 +50,7 @@ The article also reports a cost per attack aborted of CAD 98 (17.34 / 0.179), wh
 ## How JaDES generates it
 
 - **Decision tree:** reproduces the values computed by hand (`expected-results.json`). The outcomes of the follow-ups and of the emergency department do not declare an evaluation time, so they are evaluated at the start of their strategies, with warnings; this does not change the results, since all the payoffs are one-time. The population declares neither its mean age nor its sex, which do not affect the results: JaDES assumes 18 years and 50 % women, with warnings.
-- **Discrete event simulation:** not generated. The DES does not simulate the outcomes of strategies yet, which this model needs.
+- **Discrete event simulation:** reproduces the values computed by hand within 4 standard errors, with 100 000 patients in each arm and common random numbers (`TestDESValidationExamples`).
 
 ## Notes
 

@@ -13,7 +13,7 @@ The example represents in OSDi the knowledge behind both models ([vallejotorres2
 
 | Experiment | Model | Type | Content |
 | --- | --- | --- | --- |
-| `BD_ExperimentArticle` | `BD_ModelArticle` | Decision tree | The base case of the article, in USD of 2013 |
+| `BD_ExperimentArticle` | `BD_ModelArticle` | Decision tree and discrete event simulation | The base case of the article, in USD of 2013 |
 | `BD_ExperimentReportBasqueCountry` | `BD_ModelReportBasqueCountry` | Decision tree | The base case of the report with the cost of the screening test in the Basque Country, in EUR of 2013 |
 | `BD_ExperimentReportGalicia` | `BD_ModelReportGalicia` | Decision tree | The same, with the cost of the screening test in Galicia |
 | `BD_ExperimentKnowledge` | `BD_ModelKnowledge` | Discrete event simulation | The article without its assumption on the clinical detection, in USD of 2013 |
@@ -157,10 +157,40 @@ Other decisions of the report:
 - **The brainstem evoked potentials** cost 322.49 EUR in the report, the tariff updated to 2013, and 298.05 EUR in the Excel model, that of 2010. The example uses the former: +0.0005 EUR.
 - **The table with the losses of productivity** (table 11, not represented) is inconsistent: its costs (2.69 and 10.69 EUR) do not give its difference (−9.12 EUR).
 
+## Results of the discrete event simulation
+
+The DES is validated against values computed by hand, not against the publications ([des_expected_values.py](des_expected_values.py), which reads the parameters of the ontology). The script integrates numerically what the DES simulates:
+
+- each lifetime probability within the window of its pathway (e.g., from birth to 1 year) becomes a constant hazard within it;
+- costs and QALYs are discounted continuously at 3 %;
+- the deaths happen at a whole day (82.27 years without a cognitive deficit, 72.67 years with one);
+- the biotin of the knowledge model prevents what has not happened yet when the first symptom is diagnosed.
+
+The DES simulates 100 000 cases of BD in each arm; one superpatient represents the newborns without BD (ADR-025 of JaDES).
+
+| Experiment | Measure | By hand | DES (seed 1) | Standard error |
+| --- | --- | --- | --- | --- |
+| `BD_ExperimentArticle` | Cost, screening | 2.1578 | 2.1581 | |
+| | Cost, no screening | 0.8874 | 0.8876 | |
+| | Incremental cost | 1.2704 | 1.2704 | 0.0037 |
+| | Incremental QALYs | 4.866e-5 | 4.891e-5 | 5.6e-7 |
+| | ICER (USD per QALY) | 26 110 | 25 976 | |
+| `BD_ExperimentKnowledge` | Cost, screening | 2.1578 | 2.1581 | |
+| | Cost, no screening | 0.5204 | 0.5211 | |
+| | Incremental cost | 1.6374 | 1.6370 | 0.0015 |
+| | Incremental QALYs | 1.379e-5 | 1.379e-5 | 3.7e-7 |
+| | ICER (USD per QALY) | 118 696 | 118 755 | |
+
+Costs in USD of 2013 per newborn; standard errors of the incremental values, from the differences of each case between both arms. `expected-results.json` also has the life years and QALYs of each arm. The validation accepts 4 standard errors, and does not check the ICER, which is not a mean.
+
+- **The article in the DES** (26 110 USD per QALY) is close to its tree (25 828). They differ by the continuous discount and by the time at which each symptom appears within its window.
+- **The knowledge model** costs 118 696 USD per QALY: without the assumption of the article, the biotin also protects the cases detected clinically. A case diagnosed with its first symptom avoids those that have not appeared yet, so the arm without screening is cheaper and loses fewer QALYs.
+- **The screening arm** is the same in both models: with a sensitivity of 1, every case is detected at birth and never has a symptom.
+
 ## How JaDES generates it
 
 - **Decision trees** (`BD_ExperimentArticle`, `BD_ExperimentReportBasqueCountry` and `BD_ExperimentReportGalicia`): reproduce the results within the declared tolerances. The cases that are not detected by the screening (none in the base cases, since the sensitivity is 1) would be diagnosed clinically, as without screening. The annual evaluations of the follow-up are counted from the diagnosis: as every annual payoff, the cost of each year is counted at its end, so the first evaluation is counted 1 year after the diagnosis, as in the Excel model of the article.
-- **Discrete event simulation** (`BD_ExperimentKnowledge`): not validated yet.
+- **Discrete event simulation** (`BD_ExperimentArticle` and `BD_ExperimentKnowledge`): reproduces the values computed by hand within their sampling error (see above). The newborns without BD only differ in the results of the screening, so a single superpatient represents all of them, with the expected costs of those results (the false positives included), and only the cases of BD are simulated.
 
 ## Notes
 

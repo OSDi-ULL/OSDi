@@ -200,6 +200,152 @@
           "where": "Computed by hand from the values of the report, with the conventions of JaDES explained in the README and independently of the ontology"
         }
       ]
+    },
+    {
+      "experiment": "BD_ExperimentArticle",
+      "modelType": "discreteEventSimulation",
+      "description": "The model of the article simulated with the DES: the clinical cases follow the whole natural history (the assumption of the article). The values differ from those of the tree by the continuous discount and the timing of the symptoms within their windows",
+      "currency": "USD",
+      "year": 2013,
+      "arms": {
+        "assessed": "BD_InterventionScreening",
+        "comparator": "BD_InterventionNoScreening"
+      },
+      "values": [
+        {
+          "arm": "assessed",
+          "measure": "cost",
+          "value": 2.1577856367762833,
+          "source": "hand",
+          "note": "Every case is detected at time 0 and has no symptoms: p (1/3 (two tests, confirmation, follow-up at the diagnosis and the management of a profound case for life) + 2/3 (the same for a partial case)) + (1 - p) (first test, and the retest and the confirmation of the false positives, the superpatient of ADR-025), with p the birth prevalence; des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "arm": "assessed",
+          "measure": "lifeYears",
+          "value": 82.27397260273973,
+          "source": "hand",
+          "note": "The life expectancy rounded to days: 30 030 / 365 years (undiscounted)"
+        },
+        {
+          "arm": "assessed",
+          "measure": "qalys",
+          "value": 27.343469371608396,
+          "source": "hand",
+          "note": "Base utility for the whole life expectancy, rounded to days (30 030 days), with continuous discount"
+        },
+        {
+          "arm": "comparator",
+          "measure": "cost",
+          "value": 0.8873563348992094,
+          "source": "hand",
+          "note": "p / 3 times the cost of a profound case without screening (60 003.37 USD); the partial cases have no symptoms in the article, so they are never diagnosed; des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "arm": "comparator",
+          "measure": "lifeYears",
+          "value": 82.27382106992198,
+          "source": "hand",
+          "note": "p / 3 times the life years of a profound case without screening (72.027267), and the life expectancy for the rest (undiscounted); des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "arm": "comparator",
+          "measure": "qalys",
+          "value": 27.34342071524209,
+          "source": "hand",
+          "note": "p / 3 times the QALYs of a profound case without screening (24.053308), and the base utility for the whole life for the rest; des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "measure": "incrementalCost",
+          "value": 1.270429301877074,
+          "source": "hand",
+          "note": "des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "measure": "incrementalQalys",
+          "value": 4.865636630668746e-05,
+          "source": "hand",
+          "note": "p / 3 times the QALYs that the screening saves to a profound case; des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "measure": "icer",
+          "value": 26110.237946446545,
+          "source": "hand",
+          "note": "Incremental cost divided by the incremental QALYs (not checked by the DES, which checks means)"
+        }
+      ]
+    },
+    {
+      "experiment": "BD_ExperimentKnowledge",
+      "modelType": "discreteEventSimulation",
+      "description": "The knowledge model: the biotin started at the first symptom prevents the symptoms and the death that have not happened yet",
+      "currency": "USD",
+      "year": 2013,
+      "arms": {
+        "assessed": "BD_InterventionScreening",
+        "comparator": "BD_InterventionNoScreening"
+      },
+      "values": [
+        {
+          "arm": "assessed",
+          "measure": "cost",
+          "value": 2.1577856367762833,
+          "source": "hand",
+          "note": "Every case is detected at time 0 and has no symptoms: p (1/3 (two tests, confirmation, follow-up at the diagnosis and the management of a profound case for life) + 2/3 (the same for a partial case)) + (1 - p) (first test, and the retest and the confirmation of the false positives, the superpatient of ADR-025), with p the birth prevalence; des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "arm": "assessed",
+          "measure": "lifeYears",
+          "value": 82.27397260273973,
+          "source": "hand",
+          "note": "The life expectancy rounded to days: 30 030 / 365 years (undiscounted)"
+        },
+        {
+          "arm": "assessed",
+          "measure": "qalys",
+          "value": 27.343469371608396,
+          "source": "hand",
+          "note": "Base utility for the whole life expectancy, rounded to days (30 030 days), with continuous discount"
+        },
+        {
+          "arm": "comparator",
+          "measure": "cost",
+          "value": 0.5204274948052494,
+          "source": "hand",
+          "note": "p / 3 times the cost of a profound case without screening (35 191.50 USD); the partial cases have no symptoms, so they are never diagnosed; des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "arm": "comparator",
+          "measure": "lifeYears",
+          "value": 82.27393112217926,
+          "source": "hand",
+          "note": "p / 3 times the life years of a profound case without screening (79.469042), and the life expectancy for the rest (undiscounted); des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "arm": "comparator",
+          "measure": "qalys",
+          "value": 27.343455577007113,
+          "source": "hand",
+          "note": "p / 3 times the QALYs of a profound case without screening (26.410673), and the base utility for the whole life for the rest; des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "measure": "incrementalCost",
+          "value": 1.637358141971034,
+          "source": "hand",
+          "note": "des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "measure": "incrementalQalys",
+          "value": 1.3794601283478869e-05,
+          "source": "hand",
+          "note": "p / 3 times the QALYs that the screening saves to a profound case; des_expected_values.py, which integrates the semantics of the DES (continuous discount, constant hazards within the windows of the symptoms, deaths rounded to days)"
+        },
+        {
+          "measure": "icer",
+          "value": 118695.57577804144,
+          "source": "hand",
+          "note": "Incremental cost divided by the incremental QALYs (not checked by the DES, which checks means)"
+        }
+      ]
     }
   ]
 }
