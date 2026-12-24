@@ -125,7 +125,7 @@
         },
         {
           "measure": "incrementalQalys",
-          "value": 0.000146371518929,
+          "value": 0.000149258708566,
           "source": "hand",
           "where": "Computed by hand from the values of the report, with the conventions of JaDES explained in the README and independently of the ontology"
         }
@@ -195,7 +195,7 @@
         },
         {
           "measure": "incrementalQalys",
-          "value": 0.000146371518929,
+          "value": 0.000149258708566,
           "source": "hand",
           "where": "Computed by hand from the values of the report, with the conventions of JaDES explained in the README and independently of the ontology"
         }

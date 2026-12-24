@@ -98,8 +98,8 @@ The brainstem evoked potentials are the exception. The Excel model uses a tariff
 | Cost, screening | 2.1345 | 2.1458 | +0.5 % |
 | Cost, no screening | 0.8966 | 0.8941 | −0.3 % |
 | Incremental cost | 1.2379 | 1.2517 | +1.1 % |
-| Incremental QALYs | 5.016e-5 | 4.846e-5 | −3.4 % |
-| ICER (USD per QALY) | 24 677 | 25 828 | +4.7 % |
+| Incremental QALYs | 5.016e-5 | 4.870e-5 | −2.9 % |
+| ICER (USD per QALY) | 24 677 | 25 701 | +4.2 % |
 
 Costs in USD of 2013 per newborn: those of the article for 450 000 newborns, divided by them.
 
@@ -107,7 +107,7 @@ Costs in USD of 2013 per newborn: those of the article for 450 000 newborns, div
 
 The rest of the differences are explained, and `expected-results.json` declares tolerances that cover them: 1 % for the cost of each arm, 2 % for the incremental cost and 5 % for the incremental QALYs and the ICER.
 
-- **The discount of the utilities.** The Excel model counts the utility of each year at its start (`uSalud+PV(Descuento,Años-1,-uSalud)`), and its costs at the end. JaDES counts every annual payoff at the end of the year. All the QALYs of JaDES are those of the Excel model divided by 1.03, which lowers the incremental QALYs by 2.9 %. The rest of their difference is the combination of the disutilities of the acute and the chronic features, as in the report (see below).
+- **The discount of the utilities.** The Excel model counts the utility of each year at its start (`uSalud+PV(Descuento,Años-1,-uSalud)`), and its costs at the end. JaDES counts every annual payoff at the end of the year. All the QALYs of JaDES are those of the Excel model divided by 1.03, which lowers the incremental QALYs by 2.9 %, their whole difference. As the Excel model, JaDES takes the lowest utility of each period: that of the acute features in the first year of life, and that of the chronic ones thereafter (ADR-026 of JaDES).
 - **The follow-up of the partial cases.** The Excel model subtracts the biotin from the annual cost of the follow-up of the partial cases instead of adding it: `PV(Descuento,Años,(-((…)/2)+(cBiotin*ruBio_par)))`. JaDES adds it: +390 USD per partial case detected, the whole difference of the screening arm.
 - **The clinical diagnosis of the late symptoms.** The Excel model charges the diagnosis and the lifelong management from birth to every symptomatic case. In OSDi, a case is diagnosed when its first symptom appears. A case whose only symptoms are chronic is diagnosed at 1 year of age: −940 USD per case.
 - **The follow-up with a cognitive deficit** ends with the reduced life expectancy in JaDES. The Excel model charges it for 82.27 years: about −892 USD per case.
@@ -122,11 +122,11 @@ The rest of the differences are explained, and `expected-results.json` declares 
 | Basque Country (table 9) | Cost, screening | 2.53 | 2.539 | +0.4 % |
 | | Cost, no screening | 3.96 | 3.884 | −1.9 % |
 | | Incremental cost | −1.43 | −1.345 | +0.085 EUR |
-| | Incremental QALYs | 0.00015 | 0.000146 | Within the rounding |
+| | Incremental QALYs | 0.00015 | 0.000149 | Within the rounding |
 | Galicia (table 10) | Cost, screening | 1.58 | 1.585 | +0.3 % |
 | | Cost, no screening | 3.96 | 3.884 | −1.9 % |
 | | Incremental cost | −2.38 | −2.299 | +0.081 EUR |
-| | Incremental QALYs | 0.00015 | 0.000146 | Within the rounding |
+| | Incremental QALYs | 0.00015 | 0.000149 | Within the rounding |
 
 Costs in EUR of 2013 per newborn. The screening dominates in every case, so there is no ICER. The tolerances are 1 % and 3 % for the costs of the arms, 8 % (Basque Country) and 5 % (Galicia) for the incremental cost, and the rounding of the tables for the QALYs.
 
@@ -143,10 +143,10 @@ In the arm without screening (−0.073 EUR in all):
 - **The hearing aids** (−0.008 EUR). JaDES spreads the cost of each replacement over its period (−0.011 EUR). The Excel model discounts them one year too many (+0.003 EUR).
 - **The clinical diagnosis of the chronic features** (−0.003 EUR). As in the article, the Excel model charges it at birth, and JaDES when the first symptom appears.
 
-In the incremental QALYs (0.000154 in the Excel model, 0.000146 in JaDES):
+In the incremental QALYs (0.000154 in the Excel model, 0.000149 in JaDES):
 
 - **The discount of the utilities** (−2.9 %). As in the article, the Excel model counts the utility of each year at its start, and JaDES at its end.
-- **The combination of the disutilities** (−1.9 %). The Excel model takes the lowest utility of each period: that of the acute features in the first year of life, and that of the chronic ones thereafter. The decision tree of JaDES compares the totals of the whole life, so it ignores the acute features of the cases with a chronic one.
+- **The combination of the disutilities** is the same. Both take the lowest utility of each period: that of the acute features in the first year of life, and that of the chronic ones thereafter (ADR-026 of JaDES).
 
 Other decisions of the report:
 
@@ -183,7 +183,7 @@ The DES simulates 100 000 cases of BD in each arm; one superpatient represents t
 
 Costs in USD of 2013 per newborn; standard errors of the incremental values, from the differences of each case between both arms. `expected-results.json` also has the life years and QALYs of each arm. The validation accepts 4 standard errors, and does not check the ICER, which is not a mean.
 
-- **The article in the DES** (26 110 USD per QALY) is close to its tree (25 828). They differ by the continuous discount and by the time at which each symptom appears within its window.
+- **The article in the DES** (26 110 USD per QALY) is close to its tree (25 701). They differ by the continuous discount and by the time at which each symptom appears within its window.
 - **The knowledge model** costs 118 696 USD per QALY: without the assumption of the article, the biotin also protects the cases detected clinically. A case diagnosed with its first symptom avoids those that have not appeared yet, so the arm without screening is cheaper and loses fewer QALYs.
 - **The screening arm** is the same in both models: with a sensitivity of 1, every case is detected at birth and never has a symptom.
 
